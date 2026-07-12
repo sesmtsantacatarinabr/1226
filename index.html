@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Inspeção NR 12 - Máquinas e Equipamentos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-color);
+            margin: 22px 0 14px 0;
+            border-radius: 0 4px 4px 0;
+            text-transform: uppercase;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background-color: #f8fafc;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            flex-wrap: wrap;
+        }
+
+        .radio-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            color: #1e293b;
+        }
+
+        .radio-options input[type="radio"] {
+            accent-color: var(--accent-color);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .signature-container {
+            margin-top: 10px;
+        }
+
+        #signature-pad {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            background-color: #fafafa;
+            cursor: crosshair;
+            touch-action: none;
+            width: 100%;
+            height: 150px;
+        }
+
+        .sig-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .btn-clear-sig {
+            background-color: #e2e8f0;
+            color: #475569;
+            border: none;
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-clear-sig:hover {
+            background-color: #cbd5e1;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-pdf {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-pdf:hover {
+            background-color: #15803d;
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .hide-in-pdf {
+            display: flex;
+        }
+
+        .auto-save-status {
+            text-align: right;
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="report-content">
+        <div class="header">
+            <h1>Relatório de Inspeção - NR 12</h1>
+            <p>Segurança no Trabalho em Máquinas e Equipamentos</p>
+            <span class="status-badge">Checklist de Conformidade Técnica</span>
+        </div>
+
+        <form id="nr12Form">
+            <div class="section-title">1. Identificação da Empresa e Localização</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="empresa">Empresa / Razão Social:</label>
+                    <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" required>
+                </div>
+                <div class="form-group">
+                    <label for="setor">Setor / Departamento:</label>
+                    <input type="text" id="setor" name="setor" placeholder="Ex: Produção / Usinagem" required>
+                </div>
+            </div>
+
+            <div class="section-title">2. Identificação da Máquina / Equipamento</div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="nome_maquina">Nome da Máquina / Equipamento:</label>
+                    <input type="text" id="nome_maquina" name="nome_maquina" placeholder="Ex: Prensa Hidráulica" required>
+                </div>
+                <div class="form-group">
+                    <label for="modelo">Modelo:</label>
+                    <input type="text" id="modelo" name="modelo" placeholder="Modelo do fabricante" required>
+                </div>
+                <div class="form-group">
+                    <label for="serie">Número de Série / Tag:</label>
+                    <input type="text" id="serie" name="serie" placeholder="Nº de Série" required>
+                </div>
+            </div>
+
+            <div class="section-title">3. Verificação de Itens de Segurança (NR 12)</div>
+            
+            <div class="form-group">
+                <label>3.1. Botão de Parada de Emergência:</label>
+                <div class="radio-options">
+                    <label><input type="radio" name="parada_emergencia" value="Conforme"> Conforme</label>
+                    <label><input type="radio" name="parada_emergencia" value="Não Conforme"> Não Conforme</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3.2. Proteções Coletivas (Fixas / Móveis Intertravadas):</label>
+                <div class="radio-options">
+                    <label><input type="radio" name="protecoes_coletivas" value="Conforme"> Conforme</label>
+                    <label><input type="radio" name="protecoes_coletivas" value="Não Conforme"> Não Conforme</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3.3. Possui histórico de manutenção disponível aos trabalhadores envolvidos na operação?</label>
+                <div class="radio-options">
+                    <label><input type="radio" name="historico_manutencao" value="Sim / Conforme"> Sim (Disponível)</label>
+                    <label><input type="radio" name="historico_manutencao" value="Não / Não Conforme"> Não (Ausente)</label>
+                </div>
+            </div>
+
+            <div class="section-title">4. Qualificação e Dados do Operador</div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="cargo">Qual cargo opera máquinas e equipamentos?</label>
+                    <input type="text" id="cargo" name="cargo" placeholder="Ex: Operador de Torno" required>
+                </div>
+                <div class="form-group">
+                    <label for="nome_colaborador">Nome do Colaborador / Operador:</label>
+                    <input type="text" id="nome_colaborador" name="nome_colaborador" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="data_admissao">Data de Admissão:</label>
+                    <input type="date" id="data_admissao" name="data_admissao" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>4.1. Possui Treinamento Específico para Operação (NR 12)?</label>
+                <div class="radio-options">
+                    <label><input type="radio" name="treinamento" value="Sim"> Sim (Capacitado)</label>
+                    <label><input type="radio" name="treinamento" value="Não"> Não</label>
+                </div>
+            </div>
+
+            <div class="section-title">5. Orientação Técnica e Observações</div>
+            <div class="form-group">
+                <label for="orientacao_tecnica">Orientação Técnica / Recomendações Profissionais:</label>
+                <textarea id="orientacao_tecnica" name="orientacao_tecnica" placeholder="Descreva observações técnicas, não conformidades detectadas ou ações corretivas requeridas..."></textarea>
+            </div>
+
+            <div class="section-title">6. Data e Assinatura Manual</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="data_inspecao">Data da Inspeção:</label>
+                    <input type="date" id="data_inspecao" name="data_inspecao" required>
+                </div>
+                <div class="form-group">
+                    <label for="nome_inspetor">Nome do Responsável pela Inspeção:</label>
+                    <input type="text" id="nome_inspetor" name="nome_inspetor" placeholder="Ex: Eng. João Silva / TST" required>
+                </div>
+            </div>
+
+            <div class="form-group signature-container">
+                <label>Assinatura Manual (Desenhe com o dedo na tela ou mouse):</label>
+                <canvas id="signature-pad"></canvas>
+                <div class="sig-actions hide-in-pdf">
+                    <button type="button" class="btn-clear-sig" onclick="clearSignature()">Limpar Assinatura</button>
+                    <span class="auto-save-status" id="save-indicator">💾 Dados salvos automaticamente</span>
+                </div>
+            </div>
+        </form>
+
+        <div class="footer-note">
+            Relatório técnico gerado em conformidade com as diretrizes da Norma Regulamentadora NR 12.
+        </div>
+    </div>
+
+    <div class="actions-bar hide-in-pdf">
+        <button type="button" class="btn btn-pdf" onclick="exportToPDF()">
+            📄 Salvar e Extrair Relatório em PDF
+        </button>
+        <button type="button" class="btn btn-reset" onclick="clearHistory()">
+            🗑️ Apagar Histórico e Limpar
+        </button>
+    </div>
+
+    <script>
+        const STORAGE_PREFIX = 'nr12_v2_';
+        const form = document.getElementById('nr12Form');
+
+        // Salvamento automático dos campos
+        function saveField(name, value) {
+            localStorage.setItem(STORAGE_PREFIX + name, value);
+            showSaveIndicator();
+        }
+
+        form.addEventListener('input', (e) => {
+            if (e.target.name) saveField(e.target.name, e.target.value);
+        });
+
+        form.addEventListener('change', (e) => {
+            if (e.target.name) saveField(e.target.name, e.target.value);
+        });
+
+        function showSaveIndicator() {
+            const ind = document.getElementById('save-indicator');
+            if (ind) {
+                ind.textContent = '💾 Alterações salvas';
+                setTimeout(() => { ind.textContent = '💾 Dados salvos automaticamente'; }, 2000);
+            }
+        }
+
+        // Restauração ao carregar
+        window.addEventListener('load', () => {
+            resizeCanvas();
+
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                const savedVal = localStorage.getItem(STORAGE_PREFIX + input.name);
+                if (savedVal !== null) {
+                    if (input.type === 'radio') {
+                        if (input.value === savedVal) input.checked = true;
+                    } else {
+                        input.value = savedVal;
+                    }
+                }
+            });
+
+            const dateInput = document.getElementById('data_inspecao');
+            if (!dateInput.value) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+
+            const savedSig = localStorage.getItem(STORAGE_PREFIX + 'signature');
+            if (savedSig) {
+                const img = new Image();
+                img.src = savedSig;
+                img.onload = () => ctx.drawImage(img, 0, 0);
+            }
+        });
+
+        // Configuração Canvas da Assinatura
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = 150;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            if (e.type === 'touchstart') e.preventDefault();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            if (e.type === 'touchmove') e.preventDefault();
+        }
+
+        function stopDrawing() {
+            if (isDrawing) {
+                isDrawing = false;
+                localStorage.setItem(STORAGE_PREFIX + 'signature', canvas.toDataURL());
+                showSaveIndicator();
+            }
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            localStorage.removeItem(STORAGE_PREFIX + 'signature');
+            showSaveIndicator();
+        }
+
+        // Limpar histórico e dados salvos
+        function clearHistory() {
+            if (confirm("Tem certeza que deseja apagar todo o histórico de dados e limpar o formulário?")) {
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith(STORAGE_PREFIX) || key.startsWith('nr12_')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                form.reset();
+                clearSignature();
+                document.getElementById('data_inspecao').value = new Date().toISOString().split('T')[0];
+                alert("Histórico e campos apagados com sucesso!");
+            }
+        }
+
+        // Exportação para PDF
+        function exportToPDF() {
+            const hideElements = document.querySelectorAll('.hide-in-pdf');
+            hideElements.forEach(el => el.style.setProperty('display', 'none', 'important'));
+
+            const element = document.getElementById('report-content');
+            const empresaVal = document.getElementById('empresa').value || 'Empresa';
+            const maquinaVal = document.getElementById('nome_maquina').value || 'Maquina';
+            const dataVal = document.getElementById('data_inspecao').value || 'Data';
+
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     `Inspecao_NR12_${empresaVal}_${maquinaVal}_${dataVal}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                hideElements.forEach(el => el.style.display = '');
+            }).catch(err => {
+                console.error(err);
+                hideElements.forEach(el => el.style.display = '');
+            });
+        }
+    </script>
+</body>
+</html>
